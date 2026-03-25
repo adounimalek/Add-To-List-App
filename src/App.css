@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Variables ───────────────────────────────────────────── */
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --primary: #1a1a2e;
+  --accent: #b33a4e;
+  --accent-soft: #fde8ec;
+  --done-bg: #eaf7f0;
+  --done-accent: #27ae60;
+  --pending-bg: #fff8f0;
+  --pending-accent: #e67e22;
+  --text-main: #1a1a2e;
+  --text-muted: #8a8a9a;
+  --border: #e8e8f0;
+  --shadow-sm: 0 2px 8px rgba(26,26,46,.06);
+  --shadow-md: 0 8px 32px rgba(26,26,46,.10);
+  --radius: 14px;
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.app-header {
+  width: 100%;
+  background: var(--primary);
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, #e9456022 0%, transparent 70%);
+}
+
+.app-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.app-header h1 span {
+  color: var(--accent);
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+.todo-list {
+  width: min(720px, 92%);
+  margin: 40px auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Add Task Card ───────────────────────────────────────── */
+.add-task {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-task input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  color: var(--text-main);
+  background: var(--bg);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.add-task input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: #fff;
+}
+
+.add-task input::placeholder { color: var(--text-muted); }
+
+.add-task button {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.add-task button:hover { background: #480210; transform: translateY(-1px); }
+.add-task button:active { transform: translateY(0); }
+
+/* ── Filter Toggle ───────────────────────────────────────── */
+.btn-filter {
+  align-self: flex-start;
+  padding: 9px 20px;
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-filter:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ── Todo Item ───────────────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.todo-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Colored left bar */
+.todo-status-bar {
+  width: 4px;
+  height: 44px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.done .todo-status-bar  { background: var(--done-accent); }
+.undone .todo-status-bar { background: var(--pending-accent); }
+
+.done  { background: var(--done-bg);    border-color: #c8eeda; }
+.undone { background: var(--pending-bg); border-color: #fce5c8; }
+
+/* Content */
+.todo-content { flex: 1; min-width: 0; }
+
+.todo-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.todo-desc {
+  font-size: .85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Actions */
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-status {
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1.5px solid;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.btn-status--done {
+  color: var(--done-accent);
+  border-color: var(--done-accent);
+  background: transparent;
+}
+.btn-status--done:hover { background: var(--done-accent); color: #fff; }
+
+.btn-status--pending {
+  color: var(--pending-accent);
+  border-color: var(--pending-accent);
+  background: transparent;
+}
+.btn-status--pending:hover { background: var(--pending-accent); color: #fff; }
+
+.btn-edit {
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1.5px solid var(--primary);
+  background: transparent;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-edit:hover { background: var(--primary); color: #fff; }
+
+.btn-delete {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #ffd5d5;
+  background: transparent;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-delete:hover { background: var(--accent); border-color: var(--accent); }
+
+/* ── Modal inputs ────────────────────────────────────────── */
+.inps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inps input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.inps input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .todo-item { flex-wrap: wrap; }
+  .todo-actions { width: 100%; justify-content: flex-end; }
+}
